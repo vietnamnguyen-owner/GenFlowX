@@ -299,6 +299,22 @@ html{scroll-behavior:smooth;scroll-padding-top:16px;--site-header:88px}
 }
 @media(max-width:345px){.intro-actions .pill{padding:0 12px;font-size:12px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* Product information and reliable section navigation */
+html{scroll-padding-top:20px}
+main{overflow:visible}
+:root[data-theme=dark] .brand-mark path{fill:#fff}
+:root[data-theme=dark] .brand-x{color:#fff}
+.product-info{width:min(89%,1100px);margin:0 auto;padding:clamp(48px,8vw,96px) 0}
+.product-info h2{height:auto;white-space:normal;padding:0;font-size:clamp(27px,3vw,42px);line-height:1.15;margin-bottom:20px}
+.info-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.info-card{border:1px solid var(--line);border-radius:18px;padding:24px;background:var(--paper)}
+.info-card h3{font-size:17px;margin-bottom:10px}.info-card p,.info-card li{color:var(--muted);line-height:1.7}.info-card ol{padding-left:20px;margin:0}.info-card a,.site-footer a{color:var(--purple);text-decoration:underline}
+.site-footer{border-top:1px solid var(--line);padding:28px 5%;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:13px}
+.lang-btn{min-width:42px;height:38px;font-weight:700;font-size:12px}
+.info-credit{margin-top:24px;color:var(--muted);line-height:1.6}
+@media(min-width:761px){.workflow-canvas .stage[data-flow=vertical]{grid-template-columns:minmax(0,1fr) minmax(0,170px) minmax(0,1fr);row-gap:6px}.workflow-canvas{padding:10px 0}.workflow-view{padding-top:22px}.workflow-intro{margin-bottom:10px}.workflow-canvas .controls{gap:4px;left:6px;right:6px}.workflow-canvas .clock{font-size:9px;white-space:nowrap}}
+[data-lang-block][hidden]{display:none!important}
+@media(max-width:760px){.info-grid{grid-template-columns:1fr}.product-info{width:calc(100% - 38px)}.info-card{padding:19px}}
 </style>
 <!--
 Copyright 2020 The Inter Project Authors (https://github.com/rsms/inter)
@@ -425,17 +441,18 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <symbol id="downward" viewBox="0 0 24 24"><path d="M12 5v14m-6-6 6 6 6-6"/></symbol>
 <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
 </svg>
-<header>
-<a class="logo" href="#home" aria-label="GenFlowX home">
+<header id="top">
+<a class="logo" href="#top" aria-label="GenFlowX home">
 <svg viewBox="0 0 128 128" class="brand-mark" aria-hidden="true" focusable="false"><path fill="#713BFA" fill-rule="evenodd" d="M15 41C10 29 17 18 30 17C48 15 62 27 79 22C94 18 98 8 109 9C120 10 123 22 121 35C119 50 108 61 100 70C93 78 93 85 101 84L111 81C120 78 125 85 123 92C120 102 105 112 88 115C66 119 48 113 30 105C20 101 12 103 7 104C2 105 1 100 2 95C4 82 14 73 17 61C19 53 17 47 15 41Z M38 43C36 38 41 35 46 38C58 43 68 49 82 50C88 50 90 55 85 59L52 86C47 90 42 87 43 81L44 68C45 58 41 51 38 43Z"/></svg>
 <span class="brand-wordmark">GenFlow<span class="brand-x">X</span></span></a>
 <nav aria-label="Main" id="nav">
-<a href="#home">Home</a>
+<a href="#top">Home</a>
 <a href="#workflow">Workflow</a>
 <button data-open="connect" aria-haspopup="dialog">Connections</button>
 <button class="mobile-guide" data-open="about" aria-haspopup="dialog">How it works</button>
 </nav>
 <div class="tools">
+<button class="lang-btn" id="language-toggle" type="button" aria-label="Switch language">ENG</button>
 <button class="round" id="theme" aria-label="Switch to dark mode"><svg><use href="#moon"/></svg></button>
 <button class="guide" data-open="about" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#helpIcon"/></svg>How it works</button>
 <button class="round" id="menu" aria-label="Menu" aria-controls="nav" aria-expanded="false"><svg><use href="#menuicon"/></svg></button>
@@ -512,7 +529,34 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <p class="sample-note">Illustrative workflow · plays offline</p>
 </div>
 </section>
+<section class="product-info" id="information" aria-label="Product information">
+ <div data-lang-block="en">
+  <p class="site-kicker">Made for your workflow</p><h2>Get started with GenFlowX</h2>
+  <div class="info-grid">
+   <article class="info-card"><h3>One workspace, your choices</h3><p>GenFlowX is a free Windows application for organizing image, video and audio workflows with connected nodes. Create a project, bring together the steps you need and keep your work on your computer.</p></article>
+   <article class="info-card"><h3>How to get started</h3><ol><li>Download and install GenFlowX for Windows.</li><li>Create a project and add nodes for your workflow.</li><li>Connect a supported provider or account and check its requirements.</li><li>Connect your nodes, generate and review the results.</li></ol><p>The workflow illustration above is interactive, not actual app footage.</p></article>
+   <article class="info-card"><h3>Free to use</h3><p>GenFlowX is currently free. Third-party APIs and accounts have their own pricing, quotas and terms; check these with the provider before use.</p></article>
+   <article class="info-card"><h3>Updates and support</h3><p>Updates and support are provided when the developer has time, without a fixed schedule. For help, email <a href="mailto:vietnamnguyen.comp@gmail.com">vietnamnguyen.comp@gmail.com</a>. See the <a href="https://github.com/vietnamnguyen-owner/GenFlowX/releases">release history</a> for available versions.</p></article>
+   <article class="info-card"><h3>Privacy and third-party services</h3><p>GenFlowX runs on your computer. The developer does not operate a service that collects or stores your projects. When you choose a third-party service, your prompts, files or account details may be sent to that provider, according to its own terms and privacy practices. GitHub hosts this website and downloads and may process connection data under its own policies.</p></article>
+   <article class="info-card"><h3>Terms and warranty</h3><p>GenFlowX is provided free of charge, as is, without warranty. You decide whether to use it and are responsible for your own backups and use of third-party services. The developer cannot guarantee uninterrupted operation or that a provider will not restrict or suspend an account. To the extent permitted by applicable law, the developer is not liable for losses arising from use of the app or third-party services. Mandatory legal rights are not excluded.</p></article>
+  </div>
+  <p class="info-credit">GenFlowX was created by VietNamNguyen, with support from AI agents throughout the design, development, and testing process.</p>
+ </div>
+ <div data-lang-block="vi" hidden>
+  <p class="site-kicker">Dành cho quy trình sáng tạo của bạn</p><h2>Bắt đầu với GenFlowX</h2>
+  <div class="info-grid">
+   <article class="info-card"><h3>Một không gian, bạn tự quyết định</h3><p>GenFlowX là ứng dụng Windows miễn phí giúp tổ chức quy trình hình ảnh, video và âm thanh bằng các node kết nối. Tạo project, kết hợp các bước cần thiết và lưu công việc trên máy của bạn.</p></article>
+   <article class="info-card"><h3>Bắt đầu như thế nào</h3><ol><li>Tải và cài đặt GenFlowX cho Windows.</li><li>Tạo project và thêm các node cần dùng.</li><li>Kết nối nhà cung cấp hoặc tài khoản được hỗ trợ và kiểm tra yêu cầu của dịch vụ.</li><li>Kết nối các node, tạo và xem lại kết quả.</li></ol><p>Workflow minh họa phía trên là ví dụ tương tác, không phải hình ảnh thực tế của app.</p></article>
+   <article class="info-card"><h3>Sử dụng miễn phí</h3><p>GenFlowX hiện miễn phí. API và tài khoản bên thứ ba có giá, hạn mức và điều khoản riêng; hãy kiểm tra với nhà cung cấp trước khi sử dụng.</p></article>
+   <article class="info-card"><h3>Cập nhật và hỗ trợ</h3><p>Bản cập nhật và hỗ trợ được cung cấp khi người phát triển có thời gian, không có lịch cố định. Liên hệ <a href="mailto:vietnamnguyen.comp@gmail.com">vietnamnguyen.comp@gmail.com</a>. Xem <a href="https://github.com/vietnamnguyen-owner/GenFlowX/releases">lịch sử phiên bản</a> để biết các bản hiện có.</p></article>
+   <article class="info-card"><h3>Quyền riêng tư và dịch vụ bên thứ ba</h3><p>GenFlowX chạy trên máy của bạn. Nhà phát triển không vận hành dịch vụ thu thập hoặc lưu project của bạn. Khi bạn chọn một dịch vụ bên thứ ba, prompt, tệp hoặc thông tin tài khoản có thể được gửi đến nhà cung cấp theo điều khoản và chính sách riêng của họ. GitHub lưu trữ website và bộ cài, có thể xử lý dữ liệu kết nối theo chính sách của GitHub.</p></article>
+   <article class="info-card"><h3>Điều khoản và bảo hành</h3><p>GenFlowX được cung cấp miễn phí theo hiện trạng, không bảo hành. Bạn tự quyết định sử dụng và chịu trách nhiệm sao lưu cũng như sử dụng dịch vụ bên thứ ba. Nhà phát triển không đảm bảo app hoạt động liên tục hoặc tài khoản sẽ không bị nhà cung cấp hạn chế hay khóa. Trong phạm vi pháp luật cho phép, nhà phát triển không chịu trách nhiệm về tổn thất phát sinh từ app hoặc dịch vụ bên thứ ba. Các quyền bắt buộc theo pháp luật không bị loại trừ.</p></article>
+  </div>
+  <p class="info-credit">GenFlowX được tạo ra bởi VietNamNguyen, với sự hỗ trợ của các AI agent trong quá trình thiết kế, phát triển và kiểm thử.</p>
+ </div>
+</section>
 </main>
+<footer class="site-footer"><span>© 2026 VietNamNguyen</span><a href="mailto:vietnamnguyen.comp@gmail.com">vietnamnguyen.comp@gmail.com</a><a href="#information" data-footer-info>Product information</a></footer>
 <dialog id="about" aria-labelledby="aboutTitle">
 <button class="round" data-close aria-label="Close"><svg><use href="#close"/></svg></button>
 <h2 id="aboutTitle">How it works</h2>
@@ -650,7 +694,7 @@ function render(){
   demo.querySelector('span').textContent=samplePlaying?'Pause sample':'Play sample';
   demo.setAttribute('aria-label',(samplePlaying?'Pause':'Play')+' sample preview');
   icon($('#listen'),playing&&!video?'pause':'play');$('#listen').setAttribute('aria-label',playing&&!video?'Pause audio':'Play audio only');
- icon($('#mute'),muted?'muted':'volume');$('#mute').setAttribute('aria-label',muted?'Unmute':'Mute');frame()
+ icon($('#mute'),muted?'muted':'volume');$('#mute').setAttribute('aria-label',muted?'Unmute':'Mute');frame();if(window.translatePage)window.translatePage()
 }
 function frame(){
  const fraction=mode==='video'?pos/8:0;
@@ -672,7 +716,7 @@ document.addEventListener('click',e=>{if(!e.target.closest('#nav,#menu'))hideNav
 document.addEventListener('keydown',e=>{if(e.key==='Escape')hideNav()});
 $('#theme').onclick=()=>{const dark=document.documentElement.dataset.theme!=='dark';
  document.documentElement.dataset.theme=dark?'dark':'light';$('meta[name="theme-color"]').content=dark?'#111015':'#ffffff';
- icon($('#theme'),dark?'sun':'moon');$('#theme').setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode')};
+ icon($('#theme'),dark?'sun':'moon');$('#theme').setAttribute('aria-label',dark?'Switch to light mode':'Switch to dark mode');if(window.translatePage)window.translatePage()};
 all('[data-play]').forEach(b=>b.onclick=()=>toggle('video'));
 $('#demo-start').onclick=()=>toggle('video');$('#listen').onclick=()=>toggle('audio');$('#mute').onclick=()=>{muted=!muted;if(muted)silence();else if(playing)sound();render()};
 all('[data-open]').forEach(b=>b.onclick=()=>{hideNav();stop(false);$('#'+b.dataset.open).showModal()});
@@ -690,6 +734,40 @@ if('IntersectionObserver' in window){
 }
 window.addEventListener('resize',connect);const graphObserver=new ResizeObserver(connect); [$('#workflow-graph'),...all('#workflow-graph .node')].forEach(node=>graphObserver.observe(node));document.fonts.ready.then(connect);reducedMotion.addEventListener('change',frame);
 paintScene();
+const translations={
+ 'Home':'Trang chủ','Workflow':'Workflow','Connections':'Kết nối','How it works':'Cách hoạt động','AI creative workflows':'Quy trình sáng tạo AI',
+ 'Create in':'Sáng tạo trong','one flow.':'một dòng chảy.','Create and edit images, video, and audio in one node-based workspace. Use your own API keys or personal accounts.':'Tạo và chỉnh sửa hình ảnh, video và âm thanh trong một không gian làm việc dạng node. Sử dụng API key hoặc tài khoản của bạn.',
+ 'Download':'Tải xuống','Explore workflow':'Khám phá workflow','Windows':'Windows','Available now':'Đã sẵn sàng','Violet hour':'Giờ tím','Illustrative reference':'Ảnh minh họa',
+ 'From a still to a scene.':'Từ ảnh tĩnh đến một cảnh phim.','A reference becomes a video take, then feeds an audio node. The motion prompt joins from the side.':'Ảnh tham chiếu tạo thành một video, sau đó kết nối tới node âm thanh. Prompt chuyển động kết nối từ bên cạnh.',
+ 'Play sample':'Phát mẫu','Pause sample':'Dừng mẫu','Reference image':'Ảnh tham chiếu','Motion prompt':'Prompt chuyển động','Video':'Video','Image to video':'Ảnh sang video','Sample take':'Take mẫu','Audio':'Âm thanh','Illustrative workflow · plays offline':'Workflow minh họa · phát offline',
+ 'Start from a reference':'Bắt đầu từ ảnh tham chiếu','The reference image supplies the opening frame to Video and context to the Prompt.':'Ảnh tham chiếu cung cấp khung hình đầu cho Video và ngữ cảnh cho Prompt.',
+ 'Describe the motion':'Mô tả chuyển động','The Prompt enters Video from the side. Video is the generation node and shows its own take.':'Prompt kết nối vào Video từ bên cạnh. Video là node tạo nội dung và hiển thị take của nó.',
+ 'Preview the shot':'Xem thử cảnh','Play the eight-second take or open it larger. The Audio node below illustrates a video-to-audio step; its sample plays offline.':'Phát take dài tám giây hoặc mở lớn hơn. Node Audio bên dưới minh họa bước chuyển video sang âm thanh; mẫu phát offline.',
+ 'This is an interactive illustration, not footage from the app. It doesn’t generate new media or make AI requests.':'Đây là hình minh họa tương tác, không phải hình ảnh thực tế của app. Nó không tạo media hay gửi yêu cầu AI.',
+ 'API key':'API key','Use a provider’s API for a specific node. Requests count toward that provider’s usage and billing limits.':'Dùng API của nhà cung cấp cho node tương ứng. Yêu cầu được tính vào hạn mức và chi phí của nhà cung cấp.',
+ 'Personal account':'Tài khoản cá nhân','For services that support account sign-in, use the models and features available on your plan.':'Với dịch vụ hỗ trợ đăng nhập, sử dụng các model và tính năng có trong gói của bạn.',
+ 'This home screen is an interactive preview. It doesn’t collect credentials or connect to live services.':'Đây là bản xem trước tương tác. Trang không thu thập thông tin đăng nhập hay kết nối dịch vụ thực.',
+ 'GenFlowX for Windows':'GenFlowX cho Windows','Download the latest Windows installer from the Download button.':'Tải bộ cài Windows mới nhất bằng nút Tải xuống.','Product information':'Thông tin sản phẩm',
+ 'Switch to dark mode':'Chuyển sang chế độ tối','Switch to light mode':'Chuyển sang chế độ sáng','Menu':'Menu','Close':'Đóng','Play sample preview':'Phát bản xem trước','Pause sample preview':'Dừng bản xem trước','Play audio only':'Chỉ phát âm thanh','Pause audio':'Dừng âm thanh','Unmute':'Bật tiếng','Mute':'Tắt tiếng','Open sample preview':'Mở bản xem trước','Output preview':'Xem trước kết quả','Illustrated reference image':'Ảnh tham chiếu minh họa','Animated landscape preview':'Xem trước cảnh chuyển động','Explore the Violet hour workflow':'Khám phá workflow Giờ tím','GenFlowX home':'Trang chủ GenFlowX',
+ 'A lone traveler beneath a luminous moon. Push slowly toward the violet peaks across still water.':'Một lữ khách dưới ánh trăng. Máy quay tiến chậm về những đỉnh núi tím qua mặt nước tĩnh lặng.'
+};
+const reverseTranslations=Object.fromEntries(Object.entries(translations).map(([en,vi])=>[vi,en]));
+let siteLanguage='en';try{siteLanguage=localStorage.getItem('genflowx_site_language')==='vi'?'vi':'en'}catch{}
+window.translatePage=()=>{
+ document.documentElement.lang=siteLanguage;
+ document.querySelectorAll('[data-lang-block]').forEach(el=>el.hidden=el.dataset.langBlock!==siteLanguage);
+ const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let node;
+ while(node=walker.nextNode()){
+  if(node.parentElement.closest('script,style,[data-lang-block]'))continue;
+  const raw=node.nodeValue,trim=raw.trim();if(!trim)continue;
+  const english=reverseTranslations[trim]||trim, translated=siteLanguage==='vi'?(translations[english]||english):english;
+  if(translated!==trim)node.nodeValue=raw.replace(trim,translated);
+ }
+ document.querySelectorAll('[aria-label],[title]').forEach(el=>['aria-label','title'].forEach(attr=>{const value=el.getAttribute(attr);if(!value)return;const english=reverseTranslations[value]||value;const next=siteLanguage==='vi'?(translations[english]||english):english;if(next!==value)el.setAttribute(attr,next)}));
+ const button=document.getElementById('language-toggle');button.textContent=siteLanguage==='vi'?'VIE':'ENG';button.setAttribute('aria-label',siteLanguage==='vi'?'Chuyển sang English':'Switch to Vietnamese');
+};
+$('#language-toggle').onclick=()=>{siteLanguage=siteLanguage==='en'?'vi':'en';try{localStorage.setItem('genflowx_site_language',siteLanguage)}catch{}window.translatePage()};
+window.translatePage();
 </script>
 </body>
 </html>
