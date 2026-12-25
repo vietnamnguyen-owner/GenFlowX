@@ -1,9 +1,9 @@
 /* Update this one release record when publishing a new installer. */
 const GENFLOWX_RELEASE=Object.freeze({
- version:"v0.0.3",sizeBytes:67914604,
- sha256:'b75f2494f5477e3afa2b63949cbc4494e7909a211d1a5094c5ffb5a2c5967493',
+ version:"v0.0.4",sizeBytes:71131223,
+ sha256:'e61a25030e010e1a28e380e07a1aaca439da84e2c8d71bf4af96bf6485fb7653',
  download:'https://github.com/vietnamnguyen-owner/GenFlowX/releases/latest/download/GenFlowX-Setup.exe',
- notes:'https://github.com/vietnamnguyen-owner/GenFlowX/releases/tag/v0.0.3'
+ notes:'https://github.com/vietnamnguyen-owner/GenFlowX/releases/tag/v0.0.4'
 });
 document.addEventListener('DOMContentLoaded',()=>{
  const r=GENFLOWX_RELEASE;
