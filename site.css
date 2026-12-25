@@ -1,0 +1,141 @@
+/* Shared shell, from the original Home design. All selectors scoped. */
+:root{color-scheme:light;--paper:#fff;--ink:#17151c;--muted:#65636f;--line:#e9e7ef;--chip:#f6f5f9;--purple:#713bfa;--bright:#7741f5;--dot:#cbc5da;--wash:#ebe4ff;--wire:#a987fc;--shadow:0 16px 35px -12px #28155421,0 2px 7px #28155409,0 0 0 1px #2c15410e;--site-header:88px}
+:root[data-theme=dark]{color-scheme:dark;--paper:#111015;--ink:#f9f7ff;--muted:#b5b0c3;--line:#35313e;--chip:#25232d;--purple:#b09aff;--bright:#9979ff;--dot:#595166;--wash:#2f1b57;--wire:#a787f8;--shadow:0 16px 32px -10px #0008,0 0 0 1px #e1dcff13}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-padding-top:20px}
+body{margin:0}
+.site-header{display:flex;position:relative;z-index:5;align-items:center;justify-content:space-between;margin:auto;width:min(89%,1390px);height:var(--site-header);padding:0;gap:18px;border:0;background:var(--paper)}
+.site-logo,.site-header nav a,.site-footer a{font-family:Flow,Arial,sans-serif;text-decoration:none;color:var(--ink)}
+.site-logo{display:inline-flex;align-items:center;gap:10px;font-size:27px;font-weight:700;letter-spacing:-.07em;line-height:1;flex:none}
+.site-logo svg{width:39px;height:39px;stroke:none}
+.brand-x{color:var(--purple)}
+:root[data-theme=dark] .brand-mark path{fill:#fff}
+:root[data-theme=dark] .brand-x{color:#fff}
+.site-header #nav{display:flex;align-items:center;gap:30px;position:absolute;left:50%;right:auto;top:auto;transform:translateX(-50%);width:auto;max-height:none;overflow:visible;border:0;border-radius:0;background:none;padding:0;box-shadow:none;white-space:nowrap}
+.site-header #nav a{font-size:14px;color:var(--muted);line-height:1.5;padding:9px 0;position:relative}
+.site-header #nav a:hover,.site-header #nav a[aria-current="page"]{color:var(--ink)}
+.site-header #nav a[aria-current="page"]::after{content:"";position:absolute;bottom:3px;left:0;right:0;height:2px;border-radius:2px;background:var(--purple)}
+.site-tools{display:flex;align-items:center;gap:9px;margin-left:auto}
+.site-tools button{display:grid;place-items:center;color:var(--ink);background:transparent;border:0;cursor:pointer;padding:0}
+.site-tools button:hover{background:var(--chip)}
+.site-icon-button,.site-language{height:42px;min-width:42px;border-radius:12px;font:700 12px/1 Flow,Arial,sans-serif}
+.site-icon-button span{display:grid;place-items:center}
+.site-icon-button svg{width:20px;height:20px;fill:none;stroke:currentColor}
+.site-header #menu{display:none}
+.site-footer{display:block;padding:0 5%;border-top:1px solid var(--line);color:var(--muted);background:var(--paper)}
+.site-footer .footer-inner{max-width:1100px;margin:auto;padding:54px 0 25px}
+.site-footer .footer-main{display:grid;grid-template-columns:minmax(210px,2fr) repeat(3,minmax(100px,1fr));gap:42px;padding-bottom:46px}
+.site-footer .footer-brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-size:22px;font-weight:750;letter-spacing:-.05em}
+.site-footer .footer-brand svg{width:33px;height:33px;stroke:none}
+.site-footer .footer-tagline{margin:12px 0 0;color:var(--muted);font-size:14px}
+.site-footer .footer-column{display:flex;flex-direction:column;align-items:flex-start;gap:11px;min-width:0}
+.site-footer .footer-column h3{margin:3px 0 7px;color:var(--ink);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.site-footer .footer-column a,.site-footer .footer-bottom a{font-size:14px;color:var(--muted);text-decoration:none;overflow-wrap:anywhere}
+.site-footer a:hover{color:var(--purple)}
+.site-footer .footer-bottom{border-top:1px solid var(--line);padding-top:23px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;font-size:13px}
+.site-footer .footer-bottom a{font-size:13px}
+.skip-link{position:absolute;z-index:100;top:10px;left:5%;padding:12px 16px;border-radius:10px;background:var(--ink);color:var(--paper);font-weight:700;transform:translateY(-160%);text-decoration:none}
+.skip-link:focus{transform:none}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--purple);outline-offset:4px}
+#main-content:focus{outline:none}
+@media(max-width:1000px){:root{--site-header:74px}.site-header{width:92%}.site-logo{font-size:24px;gap:6px}.site-logo svg{width:34px;height:34px}.site-header #nav{gap:20px}.site-tools{gap:4px}}
+@media(max-width:820px){
+  :root{--site-header:68px}
+  .site-header{width:calc(100% - 38px);gap:8px}
+  .site-header #menu{display:grid}
+  .site-header #nav{position:absolute;display:none;left:auto;right:0;top:calc(100% - 5px);transform:none;min-width:220px;max-width:calc(100vw - 38px);white-space:normal;border:1px solid var(--line);border-radius:16px;background:var(--paper);padding:8px;box-shadow:var(--shadow);overflow:auto;max-height:calc(100svh - 72px)}
+  .site-header #nav.open{display:grid;gap:2px}
+  .site-header #nav a{display:block;padding:12px;border-radius:8px}
+  .site-header #nav a[aria-current="page"]{background:var(--chip);color:var(--purple)}
+  .site-header #nav a[aria-current="page"]::after{display:none}
+  .site-footer .footer-main{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px}
+  .site-footer .footer-intro{grid-column:1/-1}.site-footer .footer-inner{padding-top:38px}
+}
+@media(min-width:1001px) and (max-height:835px){:root{--site-header:73px}}
+@media(max-width:360px){.site-header{width:calc(100% - 24px)}.site-tools{gap:0}.site-icon-button,.site-language{min-width:38px}.site-logo{font-size:22px}.site-logo svg{width:30px;height:30px}}
+/* Home: preserve the single real-looking illustrative workflow and increase legibility. */
+.site-summary{max-width:43ch}
+.release-note{flex-wrap:wrap}
+.release-note a{color:var(--purple);text-decoration:underline;text-underline-offset:3px}
+#workflow.workflow-view{padding-top:38px}
+.workflow-canvas{padding:30px 0 35px}
+.workflow-canvas .stage[data-flow=vertical]{grid-template-columns:minmax(0,1fr) minmax(0,258px) minmax(0,1fr);column-gap:clamp(24px,5vw,68px);row-gap:24px;width:min(92%,790px)}
+.workflow-canvas .stage[data-flow=vertical] .node h2{font-size:13px;min-height:32px}
+.workflow-canvas .stage[data-flow=vertical] .prompt{width:min(100%,210px)}
+.workflow-canvas .stage[data-flow=vertical] .prompt p{font-size:13px}
+.workflow-canvas .stage[data-flow=vertical] .take-meta,.workflow-canvas .stage[data-flow=vertical] .audio-kind{font-size:11px}
+.workflow-canvas .stage[data-flow=vertical] .player .clock{font-size:10px}
+.sample-seek{appearance:none;-webkit-appearance:none;width:0;min-width:18px;flex:1;height:24px;cursor:pointer;margin:0;background:transparent;position:relative;z-index:2}
+.sample-seek::-webkit-slider-runnable-track{height:3px;border-radius:10px;background:linear-gradient(to right,#fff var(--progress,0%),#ffffff59 var(--progress,0%))}
+.sample-seek::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:9px;height:9px;border-radius:50%;background:white;margin-top:-3px}
+.sample-seek::-moz-range-track{height:3px;background:#ffffff59;border-radius:10px}
+.sample-seek::-moz-range-progress{height:3px;background:white}
+.sample-seek::-moz-range-thumb{width:9px;height:9px;border:0;background:white}
+.sample-seek:focus-visible{outline:2px solid white;outline-offset:1px}
+.demo-caption{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin:15px 4px 0;color:var(--muted)}
+.demo-caption .sample-note{margin:0;text-align:left}
+.demo-explain{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--purple);font-weight:700;padding:6px 0}
+.demo-explain svg{width:16px;height:16px}
+.compact-intro{padding-bottom:20px}
+.compact-intro .prose{max-width:68ch;font-size:17px}
+@media(max-width:760px){
+  #workflow.workflow-view{padding-top:28px}
+  .workflow-canvas{padding:24px 0}
+  .workflow-canvas .stage[data-flow=vertical]{grid-template-columns:minmax(85px,.66fr) minmax(0,1.34fr);column-gap:15px;row-gap:23px;width:calc(100% - 20px)}
+  .workflow-canvas .stage[data-flow=vertical] .node h2{font-size:11px;min-height:27px}
+  .workflow-canvas .stage[data-flow=vertical] .prompt p{font-size:11px}
+  .workflow-canvas .stage[data-flow=vertical] .take-meta,.workflow-canvas .stage[data-flow=vertical] .audio-kind{font-size:10px}
+  .workflow-canvas .stage[data-flow=vertical] .video .player .controls{gap:3px;left:5px;right:5px;padding:0}
+  .workflow-canvas .stage[data-flow=vertical] .player .clock{font-size:9px}
+  .demo-caption{margin:10px 6px 0}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important}}
+
+.site-header .site-logo{color:var(--ink)}
+.site-header #nav a[aria-current="location"]{color:var(--ink)}
+.site-header #nav a[aria-current="location"]::after{content:"";position:absolute;bottom:3px;left:0;right:0;height:2px;border-radius:2px;background:var(--purple)}
+@media(max-width:820px){.site-header #nav a[aria-current="location"]{background:var(--chip);color:var(--purple)}.site-header #nav a[aria-current="location"]::after{display:none}}
+
+/* Keep the full vertical production chain readable in one desktop canvas. */
+@media(min-width:761px){.workflow-canvas .stage[data-flow=vertical]{grid-template-areas:". frame ." "prompt video ." ". sound .";grid-template-rows:auto auto auto;row-gap:40px}.workflow-canvas .stage[data-flow=vertical] .prompt{align-self:start}.workflow-canvas{padding:28px 0 32px}}
+
+.workflow-canvas .stage[data-flow=vertical] .audio .wave{flex:1;width:0;min-width:0;height:34px}
+@media(max-width:760px){.workflow-canvas .stage[data-flow=vertical] .audio .wave{height:25px}}
+
+/* One type tier for every non-hero section heading. The Home slogan retains its own hero scale. */
+.workflow-intro h2,.interior-page .doc-header h1{
+  font-family:Flow,Arial,sans-serif;
+  font-size:clamp(27px,3vw,42px);
+  font-weight:700;
+  line-height:1.07;
+  letter-spacing:-.065em;
+}
+
+/* Always-visible shared site navigation. Preserve the original inner content width. */
+/* Target-only clearance: global scroll-padding can scroll a sticky menu button
+   unexpectedly when it receives keyboard/programmatic focus. */
+html{scroll-padding-top:0}
+main[id],main section[id],.doc-section[id],#workflow.workflow-view[id]{scroll-margin-top:calc(var(--site-header) + 14px)}
+.site-header{
+  --header-side:max(5.5%,calc((100% - 1390px)/2));
+  position:sticky;top:0;z-index:50;width:100%;max-width:none;
+  padding-inline:var(--header-side);margin:0;
+  background:var(--paper);border-bottom:1px solid var(--line);
+}
+.skip-link{position:fixed}
+.guide-sidebar,.legal-layout>aside,.support-detail>aside{top:calc(var(--site-header) + 24px)}
+@media(max-width:1000px){.site-header{--header-side:4%}}
+@media(max-width:820px){
+ .site-header{--header-side:19px}
+ .site-header #nav{right:var(--header-side);max-height:calc(100svh - var(--site-header) - 12px)}
+ .guide-sidebar,.legal-layout>aside,.support-detail>aside{top:auto}
+}
+@media(max-width:360px){.site-header{--header-side:12px}}
+
+/* Instant fragment entry across documents, smooth only for actual local anchor clicks. */
+html{scroll-behavior:auto}
+html.local-anchor-scroll{scroll-behavior:smooth}
+html.feature-entry-pending{scroll-behavior:auto!important}
+html.feature-entry-pending body{visibility:hidden}
+@media(prefers-reduced-motion:reduce){html.local-anchor-scroll{scroll-behavior:auto!important}}
