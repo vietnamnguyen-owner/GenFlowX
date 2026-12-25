@@ -38,7 +38,7 @@
   const localFile=location.protocol==='file:';
   const directory=location.pathname.slice(0,location.pathname.lastIndexOf('/')+1);
   const valid=(k,v)=>k==='language'?['en','vi'].includes(v):['light','dark'].includes(v);
-  const defaults={language:'en',theme:'light'};
+  const defaults={language:'vi',theme:'dark'};
   let prefs={...defaults};
   function read(){
     const query=new URLSearchParams(location.search);
