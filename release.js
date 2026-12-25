@@ -10,6 +10,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  document.querySelectorAll('[data-release-download]').forEach(el=>el.href=r.download);
  document.querySelectorAll('[data-release-notes]').forEach(el=>el.href=r.notes);
  document.querySelectorAll('[data-release-version]').forEach(el=>el.textContent=r.version);
+ document.querySelectorAll('[data-release-digest]').forEach(el=>el.textContent=r.sha256);
  document.querySelectorAll('[data-release-size]').forEach(el=>{
   // Match the size display on GitHub Releases (binary units, displayed as MB).
   el.textContent=(r.sizeBytes/1048576).toLocaleString(el.dataset.l==='vi'?'vi-VN':'en-US',{minimumFractionDigits:1,maximumFractionDigits:1})+' MB';
