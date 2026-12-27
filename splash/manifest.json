@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "revision": 2,
+  "revision": 3,
   "mode": "artwork",
-  "image_path": "artwork/000002.png",
+  "image_path": "artwork/000003.png",
   "width": 1200,
   "height": 600,
-  "size_bytes": 2174,
-  "sha256": "e1705a327ba53afdc7584270d30ab64b9378fe09ed6d5e230892af36d15785b9",
-  "artwork_id": "black-trial"
+  "size_bytes": 534468,
+  "sha256": "453202d56e7b84d054aae1291333c96da45d1e55a592477a390139a678becab4",
+  "artwork_id": "interlace-02"
 }
