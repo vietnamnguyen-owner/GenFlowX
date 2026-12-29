@@ -1,7 +1,7 @@
 /* Update this one release record when publishing a new installer. */
 const GENFLOWX_RELEASE=Object.freeze({
- version:"v0.0.7",sizeBytes:71908135,
- sha256:'9631be9fd95999e35dd3e5683bb59aaa675428ba33f2855264c2f47058cf6fb6',
+ version:"v0.0.7",sizeBytes:71905755,
+ sha256:'18cf8c63ce8c9759b10eeafaa8b3ec7c87e4c152c9d0489a6c352e89fcb75ad2',
  download:'https://github.com/vietnamnguyen-owner/GenFlowX/releases/latest/download/GenFlowX-Setup.exe',
  notes:'https://github.com/vietnamnguyen-owner/GenFlowX/releases/tag/v0.0.7'
 });
